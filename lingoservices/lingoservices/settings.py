@@ -180,3 +180,22 @@ CSP_DIRECTIVES = {
     "form-action": ["'self'"],
     "frame-ancestors": ["'none'"],
 }
+
+# Sentry (suivi des erreurs du serveur) : inactif tant que SENTRY_DSN n'est pas
+# dans l'environnement (projet Sentry « translingopro »). Côté serveur seulement :
+# aucun script dans le navigateur, donc la CSP ne change pas.
+SENTRY_DSN = os.environ.get("SENTRY_DSN", "").strip()
+if SENTRY_DSN:
+    import sentry_sdk
+
+    sentry_sdk.init(
+        dsn=SENTRY_DSN,
+        environment=os.environ.get("SENTRY_ENVIRONMENT", "production"),
+        # Pas de données personnelles (IP, cookies, utilisateur) ni de variables
+        # locales (formulaires, CV envoyés) dans les rapports.
+        send_default_pii=False,
+        include_local_variables=False,
+        # Le contenu des formulaires (corps des requêtes) n'est jamais joint.
+        max_request_body_size="never",
+        traces_sample_rate=float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", "0.1")),
+    )
