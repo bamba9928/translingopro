@@ -1,30 +1,19 @@
 # Mouhamadou Bamba Dieng
-from django.shortcuts import render, redirect
-from django.contrib import messages
-from .models import ContactMessage
+from django.shortcuts import render
+from django.views.decorators.http import require_safe
 
 
 def custom_404_view(request, exception):
     return render(request, '404.html', status=404)
 
 
+# GET/HEAD seulement : le formulaire de contact a été retiré de la page, mais l'ancienne
+# branche POST enregistrait encore des messages sans limite (robots, remplissage du disque).
+@require_safe
 def home(request):
-    if request.method == 'POST':
-        name = request.POST.get('name', '').strip()
-        email = request.POST.get('email', '').strip()
-        message = request.POST.get('message', '').strip()
-
-        if name and email and message:
-            ContactMessage.objects.create(
-                name=name,
-                email=email,
-                message=message,
-            )
-            messages.success(request, 'Your message has been sent successfully! I will get back to you shortly.')
-            return redirect('home')
-
     return render(request, 'home.html')
 
 
+@require_safe
 def curriculum_vitae(request):
     return render(request, 'curriculum_vitae.html')

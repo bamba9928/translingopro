@@ -1,0 +1,14 @@
+Bibliothèques servies par le site (plus de CDN pour les scripts), copiées depuis les
+paquets npm officiels ; l'empreinte du paquet a été comparée à celle du registre
+(npm view <paquet>@<version> dist.integrity). Seule retouche : commentaire
+sourceMappingURL retiré (fichiers .map non fournis).
+
+bootstrap 5.3.9    dist/js/bootstrap.bundle.min.js, dist/css/bootstrap.min.css
+                   sha512-20cU0rcfw8WdxtVbmfU+xT2EjvVTw9Ror/h1Qvd7DXCujRg8OO9mdBCsmTHdJFf3BuadmBNJtgIuUXsBqSkk/w==
+jspdf 4.2.1        dist/jspdf.umd.min.js
+                   sha512-YyAXyvnmjTbR4bHQRLzex3CuINCDlQnBqoSYyjJwTP2x9jDLuKDzy7aKUl0hgx3uhcl7xzg32agn5vlie6HIlQ==
+html2canvas 1.4.1  dist/html2canvas.min.js
+                   sha512-fPU6BHNpsyIhr8yyMpTLLxAbkaK8ArIBcmZIRiBLiDhjeqvXolaEmDGmELFuX9I4xDcaKKcJl+TKZLqruBbmWA==
+
+Mise à jour : surveiller les avis de sécurité (jspdf surtout), remplacer le fichier
+et cette fiche dans la même PR.
