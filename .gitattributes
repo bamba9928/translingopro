@@ -3,3 +3,6 @@
 
 # Scripts lancés sur le serveur Linux.
 *.sh text eol=lf
+
+# Configuration nginx copiée telle quelle sur le serveur.
+deploy/nginx/* text eol=lf
