@@ -36,7 +36,7 @@ class ContentSecurityPolicyTests(TestCase):
     def test_every_script_carries_the_request_nonce(self):
         for path in ("/", "/curriculum_vitae"):
             nonce, body = self._nonce_and_body(path)
-            scripts = re.findall(r"<script\b[^>]*>", body)
+            scripts = re.findall(r"<script\b[^>]*>", body, re.IGNORECASE)
             self.assertTrue(scripts, path)
             for tag in scripts:
                 self.assertIn(f'nonce="{nonce}"', tag, path)
@@ -47,14 +47,14 @@ class ContentSecurityPolicyTests(TestCase):
     def test_no_inline_event_handler_and_no_third_party_script(self):
         for path in ("/", "/curriculum_vitae"):
             body = self.client.get(path, secure=True).content.decode()
-            self.assertIsNone(re.search(r"\son[a-z]+\s*=", body), path)
-            for src in re.findall(r"<script\b[^>]*\ssrc=\"([^\"]+)\"", body):
+            self.assertIsNone(re.search(r"\son[a-z]+\s*=", body, re.IGNORECASE), path)
+            for src in re.findall(r"<script\b[^>]*\ssrc=\"([^\"]+)\"", body, re.IGNORECASE):
                 self.assertTrue(src.startswith("/static/"), src)
 
     def test_third_party_stylesheets_have_sri(self):
         for path in ("/", "/curriculum_vitae"):
             body = self.client.get(path, secure=True).content.decode()
-            for tag in re.findall(r"<link\b[^>]*cdnjs\.cloudflare\.com[^>]*>", body):
+            for tag in re.findall(r"<link\b[^>]*cdnjs\.cloudflare\.com[^>]*>", body, re.IGNORECASE):
                 self.assertIn('integrity="sha', tag)
 
 
