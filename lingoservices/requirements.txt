@@ -4,7 +4,7 @@ Django==5.2.20
 gunicorn==23.0.0
 packaging==24.2
 sentry-sdk[django]==2.78.0
-sqlparse==0.6.0
+sqlparse==0.6.1
 tzdata==2024.2
 urllib3==2.8.0
 whitenoise==6.8.2
